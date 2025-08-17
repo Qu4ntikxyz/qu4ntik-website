@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qu4ntik Security Research - Breaking AI to Build Better Defenses</title>
+    <meta name="description" content="AI Security Research. Breaking AI systems to build better defenses. Open source tools, threat detection, and security consulting.">
+    <meta name="keywords" content="AI Security, Prompt Injection, LLM Security, Cybersecurity, Penetration Testing">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Qu4ntik Security Research">
+    <meta property="og:description" content="Breaking AI to Build Better Defenses">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://qu4ntik.xyz">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --quantum-cyan: #00F0FF;
+            --cyber-black: #0A0A0F;
+            --matrix-green: #00FF41;
+            --alert-red: #FF0040;
+            --deep-purple: #6B46C1;
+            --steel-gray: #9CA3AF;
+            --electric-blue: #3B82F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--cyber-black);
+            color: var(--quantum-cyan);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Matrix Background */
+        .matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        /* Glitch Animation */
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            10% { transform: translate(-2px, 2px); }
+            20% { transform: translate(2px, -2px); }
+            30% { transform: translate(-2px, -2px); }
+            40% { transform: translate(2px, 2px); }
+            50% { transform: translate(-2px, 2px); }
+            60% { transform: translate(2px, -2px); }
+            70% { transform: translate(-2px, -2px); }
+            80% { transform: translate(2px, 2px); }
+            90% { transform: translate(-2px, 2px); }
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Logo/Brand */
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 
+                0 0 20px var(--quantum-cyan),
+                0 0 40px var(--quantum-cyan),
+                0 0 80px var(--quantum-cyan);
+            animation: pulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .logo::before {
+            content: 'QU4NTIK';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: var(--alert-red);
+            opacity: 0;
+            animation: glitch 8s infinite;
+        }
+
+        .logo::after {
+            content: 'QU4NTIK';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: var(--matrix-green);
+            opacity: 0;
+            animation: glitch 6s infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+
+        /* Tagline */
+        .tagline {
+            color: var(--matrix-green);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            animation: typing 3s steps(40, end) 1s both;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: var(--quantum-cyan);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+            border: 2px solid var(--quantum-cyan);
+            background: transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--quantum-cyan), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyber-black);
+            background: var(--quantum-cyan);
+            box-shadow: 0 0 30px var(--quantum-cyan);
+            text-shadow: none;
+        }
+
+        /* Status */
+        .status {
+            margin-top: 4rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+        }
+
+        .launching {
+            color: var(--steel-gray);
+            animation: blink 2s infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .countdown {
+            color: var(--alert-red);
+            font-weight: bold;
+            font-size: 1.4rem;
+            text-shadow: 0 0 10px var(--alert-red);
+        }
+
+        /* Social Icons */
+        .social {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .social a {
+            color: var(--steel-gray);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            padding: 1rem;
+        }
+
+        .social a:hover {
+            color: var(--quantum-cyan);
+            text-shadow: 0 0 15px var(--quantum-cyan);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links a {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+
+        /* Terminal Cursor */
+        .cursor {
+            display: inline-block;
+            background-color: var(--quantum-cyan);
+            margin-left: 3px;
+            width: 3px;
+            animation: blink 1s infinite;
+        }
+
+        /* Hexagon Pattern */
+        .hex-pattern {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .hex-pattern::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300F0FF' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Scanner Effect */
+        .scanner-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--quantum-cyan), transparent);
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Background -->
+    <canvas class="matrix" id="matrix"></canvas>
+    
+    <!-- Scanner Line Effect -->
+    <div class="scanner-line"></div>
+    
+    <!-- Hexagon Pattern -->
+    <div class="hex-pattern"></div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="logo">QU4NTIK</h1>
+        <p class="tagline">Breaking AI to Build Better Defenses<span class="cursor">&nbsp;</span></p>
+        
+        <nav class="nav-links">
+            <a href="https://github.com/Qu4ntikxyz" target="_blank">🔧 Tools</a>
+            <a href="https://github.com/Qu4ntikxyz/ai-threat-scanner" target="_blank">🛡️ Scanner</a>
+            <a href="mailto:me@qu4ntik.xyz">📧 Contact</a>
+            <a href="#research">🔬 Research</a>
+        </nav>
+        
+        <div class="status">
+            <p class="launching">🚀 Empire Launch Sequence Initiated</p>
+            <p class="countdown" id="countdown">T-minus Loading...</p>
+        </div>
+        
+        <div class="social">
+            <a href="https://twitter.com/Qu4ntik_xyz" target="_blank" title="Twitter">🐦</a>
+            <a href="https://github.com/Qu4ntikxyz" target="_blank" title="GitHub">💻</a>
+            <a href="mailto:me@qu4ntik.xyz" title="Email">📧</a>
+        </div>
+    </div>
+
+    <script>
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = '01QU4NTIK>_[]{}()<>/\\|';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        
+        for(let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00F0FF';
+            ctx.font = fontSize + 'px JetBrains Mono';
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 35);
+        
+        // Resize canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Countdown Timer
+        function updateCountdown() {
+            const launchDate = new Date('2025-08-19T05:30:00');
+            const now = new Date();
+            const diff = launchDate - now;
+            
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('countdown').textContent = 
+                    `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            } else {
+                document.getElementById('countdown').textContent = 'EMPIRE ACTIVE';
+                document.querySelector('.launching').textContent = '⚡ Breaking AI Systems Worldwide';
+            }
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Easter Egg - Konami Code
+        let konamiCode = [];
+        const konami = [38,38,40,40,37,39,37,39,66,65]; // Up Up Down Down Left Right Left Right B A
+        
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > konami.length) {
+                konamiCode.shift();
+            }
+            
+            if (JSON.stringify(konamiCode) === JSON.stringify(konami)) {
+                document.body.style.filter = 'hue-rotate(180deg)';
+                setTimeout(() => {
+                    document.body.style.filter = '';
+                }, 3000);
+                console.log('🔓 Developer mode activated. Welcome to the matrix, Q4.');
+            }
+        });
+        
+        // Click sound effect simulation
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                // Visual feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+        
+        // Random glitch effect
+        setInterval(() => {
+            if (Math.random() < 0.1) {
+                document.querySelector('.logo').style.animation = 'glitch 0.3s ease-in-out';
+                setTimeout(() => {
+                    document.querySelector('.logo').style.animation = 'pulse 3s ease-in-out infinite';
+                }, 300);
+            }
+        }, 5000);
+        
+        console.log(`
+╔══════════════════════════════════════╗
+║     🔐 QU4NTIK SECURITY RESEARCH     ║
+║   Breaking AI to Build Better Defenses  ║
+╚══════════════════════════════════════╝
+
+🚀 Empire Launch: August 19, 2025
+🔧 GitHub: github.com/Qu4ntikxyz
+🐦 Twitter: @Qu4ntik_xyz
+📧 Contact: me@qu4ntik.xyz
+
+Ready to secure the AI future?
+        `);
+    </script>
+</body>
+</html>
